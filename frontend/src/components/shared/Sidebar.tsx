@@ -3,7 +3,6 @@ import { NavLink } from "react-router-dom";
 import {
   LayoutDashboard,
   Building2,
-  PlusCircle,
   Package,
   Boxes,
   Users,
@@ -36,20 +35,19 @@ interface NavGroup {
 const navGroups: NavGroup[] = [
   {
     title: "Overview",
-    items: [{ label: "Dashboard", to: "/", icon: LayoutDashboard }],
+    items: [
+      { label: "Dashboard", to: "/dashboard", icon: LayoutDashboard },
+      { label: "POS", to: "/pos", icon: ShoppingCart },
+    ],
   },
   {
     title: "Businesses",
-    items: [
-      { label: "Businesses", to: "/businesses", icon: Building2 },
-      { label: "New Business", to: "/businesses/new", icon: PlusCircle },
-    ],
+    items: [{ label: "Businesses", to: "/businesses", icon: Building2 }],
   },
   {
     title: "Catalog & Stock",
     items: [
       { label: "Products", to: "/products", icon: Package },
-      { label: "New Product", to: "/products/new", icon: PlusCircle },
       { label: "Inventory", to: "/inventory", icon: Boxes },
     ],
   },
@@ -68,18 +66,12 @@ const navGroups: NavGroup[] = [
     ],
   },
   {
-    title: "Sales & POS",
-    items: [
-      { label: "POS", to: "/pos", icon: ShoppingCart },
-      { label: "Sales", to: "/sales", icon: Receipt },
-    ],
+    title: "Sales",
+    items: [{ label: "Sales", to: "/sales", icon: Receipt }],
   },
   {
     title: "Servicing",
-    items: [
-      { label: "Services", to: "/services", icon: Wrench },
-      
-    ],
+    items: [{ label: "Services", to: "/services", icon: Wrench }],
   },
   {
     title: "Finance & Sync",

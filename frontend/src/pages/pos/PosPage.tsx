@@ -340,8 +340,8 @@ export const PosPage: React.FC = () => {
   };
 
   const totalCartUnits = cart.reduce((s, i) => s + i.qty, 0);
-  const promptSubtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
-  const promptTotal = Math.max(0, promptSubtotal - (Number(discount) || 0));
+  const cartSubtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  const promptTotal = Math.max(0, cartSubtotal - (Number(discount) || 0));
   const promptPaid =
     paymentMethod === "DUE"
       ? 0
@@ -432,9 +432,29 @@ export const PosPage: React.FC = () => {
         </div>
       </div>
 
+      {/* Mobile Floating Cart Button (visible once items are added to the order) */}
+      {totalCartUnits > 0 && !mobileCartOpen && (
+        <button
+          type="button"
+          onClick={() => setMobileCartOpen(true)}
+          aria-label="Open current order cart"
+          className="lg:hidden fixed right-4 bottom-5 z-40 h-14 px-4 rounded-full bg-brand-primary hover:bg-brand-primary-hover text-white shadow-lg flex items-center gap-2.5 active:scale-95 transition"
+        >
+          <span className="relative flex items-center justify-center">
+            <ShoppingCart className="h-5 w-5" />
+            <span className="absolute -top-2 -right-2.5 min-w-5 h-5 px-1 rounded-full bg-surface-card text-brand-primary text-[11px] font-bold flex items-center justify-center shadow-xs">
+              {totalCartUnits}
+            </span>
+          </span>
+          <span className="text-xs font-semibold">
+            ৳{cartSubtotal.toLocaleString("en-US")}
+          </span>
+        </button>
+      )}
+
       {mobileCartOpen && (
         <div className="fixed inset-0 z-50 bg-black/50 lg:hidden flex justify-end">
-          <div className="w-full max-w-md h-full bg-surface-card">
+          <div className="w-full max-w-md h-full bg-surface-card overflow-y-auto">
             <PosCartPanel
               items={cart}
               customers={customers}

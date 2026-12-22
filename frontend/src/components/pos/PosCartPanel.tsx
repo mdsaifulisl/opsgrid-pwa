@@ -548,3 +548,5 @@ export const PosCartPanel: React.FC<PosCartPanelProps> = ({
     </div>
   );
 };
+
+

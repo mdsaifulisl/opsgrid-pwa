@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 
 export type BusinessType = "RETAIL" | "SERVICE" | "HYBRID" | "CUSTOM";
@@ -89,8 +90,9 @@ const initialState: BusinessState = {
       modules: DEFAULT_MODULES.RETAIL,
     },
   ],
-  activeBusinessId: "biz-service",
+  activeBusinessId: "ALL",
 };
+
 
 const businessSlice = createSlice({
   name: "business",
