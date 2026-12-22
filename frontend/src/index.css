@@ -1,0 +1,56 @@
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Hind Siliguri", system-ui, sans-serif;
+  --font-display: "Poppins", "Hind Siliguri", system-ui, sans-serif;
+
+  /* Brand & Accent Colors (Matched to Dashboard Screenshot) */
+  --color-brand-primary: #0d9488;
+  --color-brand-primary-hover: #0f766e;
+  --color-brand-secondary: #0b2629;
+  --color-brand-accent: #14b8a6;
+  --color-brand-soft: #e6f7f5;
+  --color-brand-gradient-start: #0f766e;
+  --color-brand-gradient-end: #1d4ed8;
+
+  /* Surfaces & Borders */
+  --color-surface-canvas: #f4f7f8;
+  --color-surface-card: #ffffff;
+  --color-surface-sidebar: #092327;
+  --color-surface-sidebar-hover: #12383e;
+  --color-surface-muted: #eef3f5;
+  --color-border-subtle: #e2e8f0;
+
+  /* Text */
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #475569;
+    --color-text-sidebar: #ffffff;
+  --color-text-sidebar-muted: #cbd5e1;
+  --color-text-sidebar-active: #ffffff;
+
+
+  /* Status & Badges */
+  --color-status-online: #10b981;
+  --color-status-paid-bg: #dcfce7;
+  --color-status-paid-text: #15803d;
+
+  --color-status-offline: #f59e0b;
+  --color-status-pending-bg: #fef3c7;
+  --color-status-pending-text: #b45309;
+
+  --color-status-partial-bg: #dbeafe;
+  --color-status-partial-text: #1d4ed8;
+
+  --color-status-danger: #ef4444;
+  --color-status-danger-bg: #fee2e2;
+  --color-status-danger-text: #b91c1c;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-surface-canvas);
+    color: var(--color-text-primary);
+  }
+}

@@ -1,0 +1,75 @@
+# Dependencies
+node_modules/
+.pnp/
+.pnp.js
+.yarn/
+.yarn-integrity
+
+# Logs & runtime files
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# Build outputs & caches
+dist/
+dist-ssr/
+build/
+out/
+coverage/
+*.tsbuildinfo
+.vite/
+.cache/
+.parcel-cache/
+.eslintcache
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local backups, dumps & exports
+*.sqlite
+*.sqlite-journal
+*.db
+*.sql
+backups/
+exports/
+
+# Prisma generated artifacts (keep prisma/schema.prisma & migrations)
+prisma/*.db
+prisma/*.db-journal
+src/generated/prisma/
+
+# Capacitor (Android & iOS native build artifacts)
+android/.gradle/
+android/app/build/
+android/build/
+android/captures/
+android/.cxx/
+android/local.properties
+ios/App/Pods/
+ios/App/build/
+ios/DerivedData/
+
+# Editors & OS files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
